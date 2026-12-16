@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the toolkit version used in your analysis."
+title: "Deadline Warning Audit toolkit"
+type: software
+authors:
+  - family-names: "Sachdeva"
+    given-names: "Manpreet Singh"
+version: "1.0.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/manpreet712/deadline-warning-audit-toolkit"
+license: Apache-2.0
