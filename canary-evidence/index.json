@@ -1,0 +1,30 @@
+{
+  "title": "Can a canary pass with missing telemetry?",
+  "description": "Check fleet coverage, replay a late result and decide when four extra lookups are worth the effort.",
+  "details": {
+    "intro": {"text": "intro.md"},
+    "steps": [
+      {"title": "Check fleet coverage", "text": "coverage.md", "verify": "check-coverage.sh"},
+      {"title": "Replay a late result", "text": "verdict.md", "verify": "check-verdict.sh"},
+      {"title": "Decide when to stop looking", "text": "budget.md", "verify": "check-budget.sh"}
+    ],
+    "finish": {"text": "finish.md"},
+    "assets": {
+      "host01": [
+        {"file": "lab.py", "target": "/opt/canary"},
+        {"file": "LICENSE", "target": "/opt/canary"},
+        {"file": "NOTICE", "target": "/opt/canary"},
+        {"file": "__init__.py", "target": "/opt/canary/canary_evidence"},
+        {"file": "core.py", "target": "/opt/canary/canary_evidence"},
+        {"file": "evaluator.py", "target": "/opt/canary/canary_evidence"},
+        {"file": "schema.py", "target": "/opt/canary/canary_evidence"},
+        {"file": "unrepresented.json", "target": "/opt/canary/data"},
+        {"file": "unknown.json", "target": "/opt/canary/data"},
+        {"file": "retry.json", "target": "/opt/canary/data"},
+        {"file": "promote.json", "target": "/opt/canary/data"},
+        {"file": "budget.json", "target": "/opt/canary/data"}
+      ]
+    }
+  },
+  "backend": {"imageid": "ubuntu"}
+}

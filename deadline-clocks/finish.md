@@ -15,3 +15,5 @@ At your next performance review, ask where the team records planned arrivals bef
 This was an instrumentation exercise with one deliberate delay repeated three times. It cannot establish a production failure rate or authorize scaling.
 
 [Deadline Warning Audit and k6 recording guide](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/main/examples/k6)
+
+[Share optional feedback on GitHub](https://github.com/manpreet712/deadline-warning-audit-toolkit/issues/new?template=trial.yml) if a step was unclear or changed your decision. Issues are public. Use synthetic details only.

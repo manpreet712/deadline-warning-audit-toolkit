@@ -1,0 +1,24 @@
+{
+  "title": "Can an agent still read after its planner loses permission?",
+  "description": "Use CAIAF to compare a gateway decision with the recorded outcome of a delegated Kubernetes read. Find the gap in a two-cycle review.",
+  "details": {
+    "intro": {"text": "intro.md"},
+    "steps": [
+      {"title": "Apply the permission rule", "text": "policy.md", "verify": "check-policy.sh"},
+      {"title": "Check the observed reads", "text": "outcome.md", "verify": "check-outcome.sh"},
+      {"title": "Count the complete cycles", "text": "coverage.md", "verify": "check-coverage.sh"}
+    ],
+    "finish": {"text": "finish.md"},
+    "assets": {
+      "host01": [
+        {"file": "caiaf.py", "target": "/opt/caiaf"},
+        {"file": "lab.py", "target": "/opt/caiaf"},
+        {"file": "plan.csv", "target": "/opt/caiaf"},
+        {"file": "evidence.csv", "target": "/opt/caiaf"},
+        {"file": "NOTICE", "target": "/opt/caiaf"},
+        {"file": "LICENSE", "target": "/opt/caiaf"}
+      ]
+    }
+  },
+  "backend": {"imageid": "ubuntu"}
+}

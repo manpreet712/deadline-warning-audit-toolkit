@@ -30,7 +30,7 @@ class Lesson(unittest.TestCase):
 
     def test_manifest(self):
         group = json.loads((ROOT / "structure.json").read_text(encoding="utf-8"))
-        self.assertEqual(group, {"items": [{"path": "deadline-clocks"}]})
+        self.assertIn({"path": "deadline-clocks"}, group["items"])
         self.assertEqual(INDEX["backend"]["imageid"], "ubuntu")
         parts = INDEX["details"]
         self.assertEqual(len(parts["steps"]), 3)

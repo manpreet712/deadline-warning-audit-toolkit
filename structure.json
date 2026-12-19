@@ -1,5 +1,7 @@
 {
   "items": [
-    {"path": "deadline-clocks"}
+    {"path": "deadline-clocks"},
+    {"path": "delegated-reads"},
+    {"path": "canary-evidence"}
   ]
 }

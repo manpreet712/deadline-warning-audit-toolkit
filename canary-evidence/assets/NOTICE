@@ -1,0 +1,10 @@
+Canary Evidence Toolkit and interactive lesson
+Manpreet Singh Sachdeva, independent researcher
+Apache License 2.0. See LICENSE.
+
+The four canary_evidence Python modules and five synthetic JSON windows are
+unmodified copies from the Canary Evidence Toolkit at commit
+7102cece534fbff12ad6b6ee4276103e1fb022e6.
+https://github.com/manpreet712/canary-evidence-toolkit/tree/7102cece534fbff12ad6b6ee4276103e1fb022e6
+
+OpenAI ChatGPT and Codex assisted with implementation, testing and documentation.

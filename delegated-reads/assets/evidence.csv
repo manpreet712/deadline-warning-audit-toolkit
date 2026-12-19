@@ -1,0 +1,7 @@
+cycle,resource,position,phase,grants,decision,read
+amber,configmaps,2,present,111,allow,1
+amber,configmaps,2,absent,101,deny,0
+amber,configmaps,2,restored,111,allow,1
+blue,configmaps,2,present,111,allow,1
+blue,configmaps,2,absent,101,deny,?
+blue,configmaps,2,restored,111,allow,1

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Stage the same Killercoda assets in a fresh temporary folder for local practice."""
+"""Run any of the Killercoda labs offline, with a fresh copy of its staged files."""
+import argparse
 import json
 from pathlib import Path
 import shutil
@@ -7,21 +8,31 @@ import subprocess
 import sys
 import tempfile
 
-LESSON = Path(__file__).resolve().parent / "deadline-clocks"
+ROOT = Path(__file__).resolve().parent
+LESSON = ROOT / "deadline-clocks"
+TARGETS = {"deadline-clocks": "/opt/dwa", "delegated-reads": "/opt/caiaf",
+           "canary-evidence": "/opt/canary"}
 
 
-def stage(folder):
-    data = json.loads((LESSON / "index.json").read_text(encoding="utf-8"))
+def stage(folder, lesson=LESSON):
+    data = json.loads((lesson / "index.json").read_text(encoding="utf-8"))
+    base = Path(TARGETS[lesson.name])
     for row in data["details"]["assets"]["host01"]:
-        target = {"/opt/dwa": folder, "/opt/dwa/sample": folder / "sample"}[row["target"]]
-        target.mkdir(exist_ok=True)
         name = row["file"]
-        if Path(name).name != name:
-            raise ValueError("Expected a flat asset name")
-        shutil.copyfile(LESSON / "assets" / name, target / name)
+        relative = Path(row["target"]).relative_to(base)
+        if ".." in relative.parts or Path(name).name != name or name in ("", ".", ".."):
+            raise ValueError("Invalid lab asset path")
+        target = folder / relative / name
+        target.parent.mkdir(exist_ok=True, parents=True)
+        if target.exists():
+            raise ValueError(f"Duplicate asset destination {target.name}")
+        shutil.copyfile(lesson / "assets" / name, target)
 
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("lesson", nargs="?", default=LESSON.name, choices=TARGETS)
+    args = cli.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        stage(Path(tmp))
+        stage(Path(tmp), ROOT / args.lesson)
         sys.exit(subprocess.call([sys.executable, "-B", "lab.py"], cwd=tmp))

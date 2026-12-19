@@ -1,5 +1,7 @@
 # Two clocks in a k6 load test
 
+[Open the hosted lab](https://killercoda.com/manpreet712/scenario/deadline-clocks) · [Download the lesson collection](https://github.com/manpreet712/deadline-warning-audit-toolkit/archive/refs/heads/killercoda.zip) · [Toolkit](https://github.com/manpreet712/deadline-warning-audit-toolkit)
+
 A five-minute practice scenario for SREs and performance engineers. Review 12 measurements, identify the requests a fast HTTP chart misses and test what happens when a whole slot vanishes. All assets are local. No k6 installation, cluster, account or network is required for the local replay.
 
 ## Run on your machine

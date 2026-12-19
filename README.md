@@ -1,58 +1,33 @@
-# Deadline Warning Audit
+# SRE practice labs
 
-**Killercoda lesson branch** · [Try the five-minute k6 exercise](deadline-clocks/README.md) with `python3 -B practice.py`. For the main toolkit, visit [main](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/main).
+Choose a decision you need to make. Each five-minute lab uses synthetic records, gives a hint after a wrong answer and ends with a worked review. The labs are independent. Start anywhere.
 
-A capacity policy can prevent missed deadlines and still give operators too little time to act. This toolkit measures those outcomes separately, using an untreated copy of each workload to keep the reference time fixed.
+| Question | Interactive lab | Source and offline notes |
+| --- | --- | --- |
+| Can a fast HTTP response still miss a deadline? | [Replay a k6 trace](https://killercoda.com/manpreet712/scenario/deadline-clocks) | [Deadline Warning Audit](deadline-clocks/README.md) |
+| What does a gateway denial prove about a delegated read? | [Review a permission change](https://killercoda.com/manpreet712/scenario/delegated-reads) | [CAIAF](delegated-reads/README.md) |
+| Would another lookup change a rollout decision? | [Investigate a canary](https://killercoda.com/manpreet712/scenario/canary-evidence) | [Canary Evidence](canary-evidence/README.md) |
 
-Run an offline comparison of three policies on matching requests. The control leaves capacity unchanged. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
+## Run offline
 
-## Check a Grafana k6 deadline
-
-[Replay a local k6 measurement](examples/k6/README.md) with `python3 -B audit_k6.py`. The sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. A separate test removes the same slot from all three runs and checks that the audit rejects the incomplete data. The replay needs only Python. Generating a new capture requires k6.
-
-## Try one workload
-
-Use Python 3.11 or newer from the repository root. No packages, network access, credentials or containers are needed.
+From this `killercoda` branch, run any one command with Python 3.11 or later. The scripts use the standard library. You need no account, network connection, cluster or credentials for the offline exercise.
 
 ```sh
-python3 -I -B audit.py --requests examples/small-requests.csv --actions examples/small-actions.csv
-python3 -I -B audit.py
-python3 -I -B audit.py --json
-python3 -B -m unittest -v
+python3 -B practice.py deadline-clocks
+python3 -B practice.py delegated-reads
+python3 -B practice.py canary-evidence
 ```
 
-In the small example, 45 requests ran under each policy. The control missed 24 deadlines, the reactive policy missed 12 and the upstream policy missed none. Should the team enable automatic routing?
+Each run stages the files in a new temporary directory. Closing the exercise removes its local answers. The scripts make no network calls. For the hosted experience, Killercoda manages the session.
 
-| Upstream observation | Measured | Target | Result |
-| --- | ---: | ---: | --- |
-| Warning lead | 2.598 s | At least 2 s | Pass |
-| Preparation time | 2.344 s | At most 0.750 s | Fail |
-| First send lead | 0.197 s | At least 0.500 s | Fail |
+## Maintain the lessons
 
-The upstream copy eliminated all misses in this example. The timing results still call for a review of startup and dispatch. One workload is insufficient to judge coverage, so the group report displays n/a for the warning and joint rates.
+[structure.json](structure.json) lists the published lessons in order. Each directory contains a scenario manifest, a copy of its required assets, three verification scripts and a worked answer. Run `python3 -B -m unittest discover -v` from this directory to check the lessons and the bundled deadline examples. Bash is needed for the platform script tests.
 
-## Recount the complete example
+This branch hosts the lesson collection. Follow the current toolkit documentation for new measurements and releases.
 
-The default command uses 120 matched workload triplets with 5,400 scheduled requests per policy. Each request is classified by whether its response took at least three seconds from its scheduled arrival.
+- [Deadline Warning Audit](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/main)
+- [CAIAF](https://github.com/manpreet712/caiaf-toolkit)
+- [Canary Evidence Toolkit](https://github.com/manpreet712/canary-evidence-toolkit)
 
-| Reactive outcome | Upstream on time | Upstream missed |
-| --- | ---: | ---: |
-| On time | 4,402 | 28 |
-| Missed | 429 | 541 |
-
-The upstream policy reduced the count from 970 to 569. The 401 net improvement includes 28 regressions. Among 72 workloads with misses in the untreated copy, only 26 met both lead targets. Measuring from the later deadline instead would count 45. No start met the 750 ms preparation budget. Occupied worker time rose 26.9%, and all 180 stops were verified.
-
-The example uses synthetic HTTP traffic and actual container starts and stops. The result is specific to these workloads and limits. A positive change in the miss count alone cannot qualify an action for deployment.
-
-## Apply it to your own load test
-
-1. Fill out the [decision worksheet](WORKSHEET.md) before examining results.
-2. Export matched requests and action times using the [recording guide](GUIDE.md). Keep workloads with no warning, no route or a canceled start.
-3. Run `python3 -I -B audit.py --requests requests.csv --actions actions.csv --json`. Inspect group results, including false starts, false routes and verified stops.
-4. Record the decision, the weakest group and the change needed before the next trial.
-
-## Project
-
-Manpreet Singh Sachdeva, independent researcher. AI tools assisted implementation, analysis, verification and documentation. The examples are independent research. No third-party endorsement or production deployment is claimed.
-
-[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Feedback](CONTRIBUTING.md)
+Manpreet Singh Sachdeva, independent researcher. OpenAI ChatGPT and Codex assisted with development, testing and documentation. [Apache-2.0](LICENSE).
