@@ -8,7 +8,10 @@ import re
 import sys
 from pathlib import Path
 
-import audit
+if __package__:
+    from . import audit
+else:
+    import audit
 
 COPIES = ("control", *audit.POLICIES)
 HTTP = "http_req_duration"

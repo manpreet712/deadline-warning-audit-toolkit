@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deadline-warning-audit-toolkit"
+version = "1.1.0"
+description = "Check k6 deadlines from scheduled arrival and audit matched capacity policies offline."
+readme = "PACKAGE.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Manpreet Singh Sachdeva"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/manpreet712/deadline-warning-audit-toolkit"
+Documentation = "https://github.com/manpreet712/deadline-warning-audit-toolkit/blob/main/examples/k6/ADAPTER.md"
+Issues = "https://github.com/manpreet712/deadline-warning-audit-toolkit/issues"
+
+[project.scripts]
+deadline-warning-audit = "deadline_warning_audit.audit:cli"
+dwa-k6 = "deadline_warning_audit.audit_k6:main"
+dwa-k6-init = "deadline_warning_audit.export_k6:main"
+dwa-k6-junit = "deadline_warning_audit.k6_junit:main"
+
+[tool.setuptools]
+package-dir = {deadline_warning_audit = "."}
+packages = ["deadline_warning_audit.examples"]
+py-modules = [
+  "deadline_warning_audit.audit",
+  "deadline_warning_audit.audit_k6",
+  "deadline_warning_audit.export_k6",
+  "deadline_warning_audit.k6_junit",
+]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"deadline_warning_audit.examples" = [
+  "actions.csv", "requests.csv", "small-actions.csv", "small-requests.csv",
+  "k6/deadline.js", "k6/probe.js", "k6/local_capture.py", "k6/ADAPTER.md", "k6/DECISION.md",
+  "k6/sample/plan.json", "k6/sample/raw.ndjson", "k6/sample/actions.csv",
+  "k6/single/plan.json", "k6/single/raw.ndjson", "k6/single/JUNIT.md",
+]

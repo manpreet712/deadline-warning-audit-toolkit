@@ -29,6 +29,8 @@ The [helper](../local_capture.py) writes the plan before the run, starts a tempo
 
 ## Adapt a small test you control
 
+[Import the reusable k6 module](../ADAPTER.md) to generate the tags and receipt points automatically. The steps below describe the data contract.
+
 1. Before running, record the decision you would make today and where your deadline starts. If it starts at dispatch, the scheduled clock answers a different question. Keep that distinction in your [review record](../DECISION.md).
 2. Create a private directory with a `plan.json` following [the example](plan.json). Pick a fresh run ID, a positive whole-millisecond deadline and the expected slots for each workload. Give each workload a group label for compatibility with the shared plan format. Use 1–64 letters, digits, hyphens or underscores for IDs. Names must be unique within their parent. Keep the plan independent of the records that arrive.
 3. For each workload, fix the clock origin before work is due. Use one local k6 process. Never reset the origin to a late dispatch. Emit exactly one successful HTTP 200 exchange and one completion point per slot. Keep redirects, retries and unrelated HTTP traffic out of the capture. Use the four string tags below on **both** points. Omit `dwa_policy` in this mode.

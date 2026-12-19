@@ -40,7 +40,8 @@ def capture(binary, output, *, single=False):
         scratch = Path(tmp)
         (scratch / "plan.json").write_text(json.dumps(plan, indent=2)+"\n", encoding="utf-8")
         (scratch / "settings.json").write_text("{}", encoding="utf-8")
-        shutil.copyfile(HERE / "probe.js", scratch / "probe.js")
+        for script in ("probe.js", "deadline.js"):
+            shutil.copyfile(HERE / script, scratch / script)
         with ThreadingHTTPServer(("127.0.0.1", 0), Echo) as httpd:
             thread = threading.Thread(target=httpd.serve_forever, daemon=True)
             thread.start()

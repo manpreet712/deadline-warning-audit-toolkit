@@ -1,0 +1,4 @@
+include README.md PACKAGE.md
+include CHANGELOG.md CITATION.cff CONTRIBUTING.md GUIDE.md WORKSHEET.md
+include test_*.py
+include examples/k6/README.md examples/k6/single/README.md examples/k6/single/summary.md

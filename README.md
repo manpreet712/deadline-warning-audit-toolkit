@@ -4,6 +4,22 @@ A fast HTTP response can still miss a deadline if the request waited before disp
 
 **[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/deadline-clocks)** · [Run the lab offline](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/killercoda/deadline-clocks) · [Share trial feedback](https://github.com/manpreet712/deadline-warning-audit-toolkit/issues/new?template=trial.yml)
 
+## Install the timing tools
+
+In a virtual environment with Python 3.11 or newer, install the release wheel directly from GitHub. The tools use only the Python standard library at runtime. To install from a checkout instead, run `python3 -m pip install .` in the repository root.
+
+```sh
+python3 -m pip install --no-deps https://github.com/manpreet712/deadline-warning-audit-toolkit/releases/download/v1.1.0/deadline_warning_audit_toolkit-1.1.0-py3-none-any.whl
+dwa-k6 --single
+dwa-k6-init my-kit
+dwa-k6-junit my-kit/single --max-misses 1 --junit review.xml
+deadline-warning-audit
+```
+
+The four-request example has one scheduled miss. The budget of one passes. Try zero with a new XML path to see a failed test. The final command compares 120 matched workloads.
+
+**[Add the timing check to your existing k6 script](examples/k6/ADAPTER.md)** using the exported `my-kit/deadline.js`. The module waits for each planned slot, tags the HTTP request and records the receipt. Keep the original schedule separate from the observed requests. Only fresh captures require Grafana k6.
+
 ## Check a Grafana k6 deadline
 
 Can a 2 ms HTTP response miss a 250 ms deadline? In the browser lab, inspect a recorded run and decide whether to trust a report with missing requests.

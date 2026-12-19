@@ -174,9 +174,14 @@ def main():
         display(result)
 
 
-if __name__ == "__main__":
+def cli():
     try:
         main()
     except (ValueError, OSError, csv.Error, OverflowError) as exc:
         print(f"Invalid input: {exc}", file=sys.stderr)
-        sys.exit(2)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(cli())

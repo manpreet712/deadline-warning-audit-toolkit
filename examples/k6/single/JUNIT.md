@@ -4,6 +4,8 @@ Suppose your test allows no requests to finish 250 ms or more after their planne
 
 ## Try the four-request example
 
+With the installed toolkit, run `dwa-k6-init my-kit` and then `dwa-k6-junit my-kit/single --max-misses 0 --junit review.xml`. [The module guide](../ADAPTER.md) covers fresh captures.
+
 From the source checkout, use Python 3.11 or later and a new output file.
 
 ```sh
@@ -11,7 +13,7 @@ mkdir -p local
 python3 -B k6_junit.py examples/k6/single --max-misses 0 --junit local/deadline.xml
 ```
 
-Expect **exit 1**. The deliberate delay makes the scheduled interval 402 ms for one of the four requests, although all HTTP durations stay below 250 ms. Open the XML to see a single failed test. Use [the two-clock report](README.md) to review the timings.
+Expect **exit 1**. The deliberate delay makes the scheduled interval 402 ms for one of the four requests, although all HTTP durations stay below 250 ms. Open the XML to see a single failed test. Use [the two-clock report](https://github.com/manpreet712/deadline-warning-audit-toolkit/blob/main/examples/k6/single/README.md) to review the timings.
 
 | Exit | JUnit result | What the comparison found |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ The budget is an inclusive, nonnegative whole number. Exactly the deadline count
 
 ## Use a capture of your own
 
-Follow the [single-run recording instructions](README.md#adapt-a-small-test-you-control). Point the command at a directory containing the independent `plan.json` and matching tagged `raw.ndjson` from one successful k6 run. An ordinary summary lacks the required pairs. Missing slots, failed requests, reported drops or duplicated points prevent scoring even if the budget is generous.
+Follow the [single-run recording instructions](https://github.com/manpreet712/deadline-warning-audit-toolkit/blob/main/examples/k6/single/README.md#adapt-a-small-test-you-control). Point the command at a directory containing the independent `plan.json` and matching tagged `raw.ndjson` from one successful k6 run. An ordinary summary lacks the required pairs. Missing slots, failed requests, reported drops or duplicated points prevent scoring even if the budget is generous.
 
 Keep raw exports private. The XML includes aggregate counts, the deadline, the budget and evaluation time. Review whether those values may be shared. Use a new XML file per run. An invalid command or existing output path may leave no new report.
 

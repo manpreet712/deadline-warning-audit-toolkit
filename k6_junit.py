@@ -6,7 +6,10 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from audit_k6 import single_report
+if __package__:
+    from .audit_k6 import single_report
+else:
+    from audit_k6 import single_report
 
 
 def compare(folder, limit):
