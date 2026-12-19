@@ -18,6 +18,8 @@ python3 -B audit_k6.py --single
 
 For a [three-copy comparison](examples/k6/README.md), run `python3 -B audit_k6.py`. The original sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. Both replays work offline. Generating a new capture requires k6.
 
+**[Check a scheduled-miss budget in GitLab CI or Jenkins](examples/k6/single/JUNIT.md)**. A scheduled miss can fail the test even when every HTTP request succeeds.
+
 ## Try one workload
 
 Compare three policies on matching requests. The control leaves capacity unchanged and fixes the reference time. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
