@@ -36,6 +36,8 @@ For a [three-copy comparison](examples/k6/README.md), run `python3 -B audit_k6.p
 
 **[Check a scheduled-miss budget in GitLab CI or Jenkins](examples/k6/single/JUNIT.md)**. A scheduled miss can fail the test even when every HTTP request succeeds.
 
+See the [security policy](SECURITY.md) for handling k6 captures in CI and reporting a concern privately.
+
 ## Try one workload
 
 Compare three policies on matching requests. The control leaves capacity unchanged and fixes the reference time. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
