@@ -1,14 +1,12 @@
 # Deadline Warning Audit
 
-A capacity policy can prevent missed deadlines and still give operators too little time to act. This toolkit measures those outcomes separately, using an untreated copy of each workload to keep the reference time fixed.
+A fast HTTP response can still miss a deadline if the request waited before dispatch. Compare the two clocks in a k6 capture, or review whether a capacity warning gave operators enough time to act.
 
-Run an offline comparison of three policies on matching requests. The control leaves capacity unchanged. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
+**[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/deadline-clocks)** · [Run the lab offline](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/killercoda/deadline-clocks) · [Share trial feedback](https://github.com/manpreet712/deadline-warning-audit-toolkit/issues/new?template=trial.yml)
 
 ## Check a Grafana k6 deadline
 
-**[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/deadline-clocks)**
-
-Can a 2 ms HTTP response miss a 250 ms deadline? Inspect a recorded k6 run in your browser, then decide whether to trust a report with missing requests. No local setup is required.
+Can a 2 ms HTTP response miss a 250 ms deadline? In the browser lab, inspect a recorded run and decide whether to trust a report with missing requests.
 
 **[Check a single k6 run](examples/k6/single/README.md)** with Python 3.11 or later. Start with four recorded requests from a local test. One waited 400 ms before dispatch. Which clock catches the delay?
 
@@ -21,6 +19,8 @@ python3 -B audit_k6.py --single
 For a [three-copy comparison](examples/k6/README.md), run `python3 -B audit_k6.py`. The original sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. Both replays work offline. Generating a new capture requires k6.
 
 ## Try one workload
+
+Compare three policies on matching requests. The control leaves capacity unchanged and fixes the reference time. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
 
 Use Python 3.11 or newer from the repository root. No packages, network access, credentials or containers are needed.
 
@@ -61,8 +61,14 @@ The example uses synthetic HTTP traffic and actual container starts and stops. T
 3. Run `python3 -I -B audit.py --requests requests.csv --actions actions.csv --json`. Inspect group results, including false starts, false routes and verified stops.
 4. Record the decision, the weakest group and the change needed before the next trial.
 
+## Share a trial result
+
+Which clock matched your deadline, and could you measure it? [Open the optional feedback form](https://github.com/manpreet712/deadline-warning-audit-toolkit/issues/new?template=trial.yml) to report a result, a disagreement or a blocker. An unchanged decision is useful too.
+
+GitHub issues are public. Keep real records private and use synthetic examples for any reproduction. The form distinguishes a practice run from first or repeat use on your own inputs.
+
 ## Project
 
 Manpreet Singh Sachdeva, independent researcher. AI tools assisted implementation, analysis, verification and documentation. The examples are independent research. No third-party endorsement or production deployment is claimed.
 
-[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Feedback](CONTRIBUTING.md)
+[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
