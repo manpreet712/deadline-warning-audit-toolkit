@@ -4,6 +4,10 @@ A capacity policy can prevent missed deadlines and still give operators too litt
 
 Run an offline comparison of three policies on matching requests. The control leaves capacity unchanged. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.
 
+## Check a Grafana k6 deadline
+
+[Replay a local k6 measurement](examples/k6/README.md) with `python3 -B audit_k6.py`. The sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. A separate test removes the same slot from all three runs and checks that the audit rejects the incomplete data. The replay needs only Python. Generating a new capture requires k6.
+
 ## Try one workload
 
 Use Python 3.11 or newer from the repository root. No packages, network access, credentials or containers are needed.

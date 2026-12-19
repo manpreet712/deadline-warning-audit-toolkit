@@ -1,0 +1,3 @@
+run,workload,group,policy,warning_ns,ready_ns,first_send_ns,occupied_ns,canceled,stopped
+loopback-01,pulse,lab,reactive,,,,,,
+loopback-01,pulse,lab,upstream,,,,,,
