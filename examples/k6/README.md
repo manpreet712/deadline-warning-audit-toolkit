@@ -1,5 +1,7 @@
 # Which clock did the load test use?
 
+For one instrumented run, [start with the timing-only audit](single/README.md). This page covers the three-copy comparison with an action record.
+
 A performance engineer sees twelve successful HTTP responses under 2 ms. The service promises a 250 ms deadline starting when each job was scheduled. Would you accept the result?
 
 ## Reproduce the measurement

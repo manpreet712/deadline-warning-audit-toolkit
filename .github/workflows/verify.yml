@@ -23,3 +23,5 @@ jobs:
         run: python3 -B -m unittest -v
       - name: Recount examples
         run: python3 -I -B audit.py
+      - name: Report the bundled single-run k6 example
+        run: python3 -B audit_k6.py --single --markdown >> "$GITHUB_STEP_SUMMARY"

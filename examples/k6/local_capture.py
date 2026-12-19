@@ -27,7 +27,7 @@ class Echo(BaseHTTPRequestHandler):
         pass
 
 
-def capture(binary, output):
+def capture(binary, output, *, single=False):
     path = shutil.which(binary)
     if not path:
         raise SystemExit("Supply --k6 with the path to Grafana k6, or use the offline sample.")
@@ -47,21 +47,25 @@ def capture(binary, output):
             try:
                 subprocess.run([binary, "run", "--quiet", "--no-usage-report",
                                 "--config", "settings.json", "--include-system-env-vars=false",
-                                "-e", f"DWA_PORT={httpd.server_port}", "--out", "json=raw.ndjson",
+                                "-e", f"DWA_PORT={httpd.server_port}",
+                                "-e", f"DWA_SINGLE={int(single)}", "--out", "json=raw.ndjson",
                                 "probe.js"], env={"HOME": str(scratch), "NO_PROXY": "127.0.0.1"},
                                cwd=scratch, check=True, timeout=30)
             finally:
                 httpd.shutdown()
                 thread.join()
-        # Nothing in this no-op rehearsal starts or routes to spare capacity.
-        with (scratch / "actions.csv").open("w", newline="", encoding="utf-8") as fp:
-            writer = csv.writer(fp, lineterminator="\n")
-            writer.writerow("run workload group policy warning_ns ready_ns first_send_ns occupied_ns canceled stopped".split())
-            for w in plan["workloads"]:
-                for policy in ("reactive", "upstream"):
-                    writer.writerow([plan["run"], w["workload"], w["group"], policy] + [""] * 6)
+        files = ["plan.json", "raw.ndjson"]
+        if not single:
+            # Nothing in this three-copy rehearsal starts or routes to spare capacity.
+            with (scratch / "actions.csv").open("w", newline="", encoding="utf-8") as fp:
+                writer = csv.writer(fp, lineterminator="\n")
+                writer.writerow("run workload group policy warning_ns ready_ns first_send_ns occupied_ns canceled stopped".split())
+                for w in plan["workloads"]:
+                    for policy in ("reactive", "upstream"):
+                        writer.writerow([plan["run"], w["workload"], w["group"], policy] + [""] * 6)
+            files.append("actions.csv")
         output.mkdir()
-        for name in ("plan.json", "actions.csv", "raw.ndjson"):
+        for name in files:
             shutil.copyfile(scratch / name, output / name)
     print(f"Saved local inputs in {output}. Keep raw exports private.")
 
@@ -70,5 +74,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--k6", default="k6")
+    parser.add_argument("--single", action="store_true", help="capture each planned request once")
     args = parser.parse_args()
-    capture(args.k6, args.output)
+    capture(args.k6, args.output, single=args.single)

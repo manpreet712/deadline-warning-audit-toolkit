@@ -10,7 +10,15 @@ Run an offline comparison of three policies on matching requests. The control le
 
 Can a 2 ms HTTP response miss a 250 ms deadline? Inspect a recorded k6 run in your browser, then decide whether to trust a report with missing requests. No local setup is required.
 
-[Replay a local k6 measurement](examples/k6/README.md) with `python3 -B audit_k6.py`. The sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. A separate test removes the same slot from all three runs and checks that the audit rejects the incomplete data. The replay needs only Python. Generating a new capture requires k6.
+**[Check a single k6 run](examples/k6/single/README.md)** with Python 3.11 or later. Start with four recorded requests from a local test. One waited 400 ms before dispatch. Which clock catches the delay?
+
+```sh
+python3 -B audit_k6.py --single
+```
+
+[Preview the CI summary](examples/k6/single/summary.md) or use your own predeclared schedule and tagged k6 export. This mode needs no policy comparison or action log. An incomplete capture receives no score.
+
+For a [three-copy comparison](examples/k6/README.md), run `python3 -B audit_k6.py`. The original sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. Both replays work offline. Generating a new capture requires k6.
 
 ## Try one workload
 

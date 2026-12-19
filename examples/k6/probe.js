@@ -13,7 +13,8 @@ export default function () {
   const port = __ENV.DWA_PORT;
   if (!/^[0-9]{1,5}$/.test(port)) throw Error('Use local_capture.py');
   for (const w of plan.workloads) {
-    for (const policy of ['control', 'reactive', 'upstream']) {
+    const copies = __ENV.DWA_SINGLE === '1' ? [null] : ['control', 'reactive', 'upstream'];
+    for (const policy of copies) {
       const start = elapsed();
       for (const {slot, due_ms} of w.slots) {
         const wait = due_ms - (elapsed() - start);
@@ -21,9 +22,10 @@ export default function () {
         // Deliberate queueing in front of the client. HTTP timing excludes it.
         if (slot === 'b') sleep(0.400);
         const tags = {
-          dwa_run: plan.run, dwa_workload: w.workload, dwa_policy: policy,
+          dwa_run: plan.run, dwa_workload: w.workload,
           dwa_slot: slot, dwa_due_ms: String(due_ms)
         };
+        if (policy !== null) tags.dwa_policy = policy;
         const response = http.get('http://127.0.0.1:' + port + '/work', {tags, timeout: '2s'});
         const at = Math.floor(elapsed() - start);
         if (response.status !== 200 || response.body !== 'ok') exec.test.abort('No valid response');
