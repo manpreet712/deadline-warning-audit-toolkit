@@ -1,5 +1,7 @@
 # Deadline Warning Audit
 
+**Killercoda lesson branch** · [Try the five-minute k6 exercise](deadline-clocks/README.md) with `python3 -B practice.py`. For the main toolkit, visit [main](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/main).
+
 A capacity policy can prevent missed deadlines and still give operators too little time to act. This toolkit measures those outcomes separately, using an untreated copy of each workload to keep the reference time fixed.
 
 Run an offline comparison of three policies on matching requests. The control leaves capacity unchanged. The reactive policy uses released work to start a spare. The upstream policy also sees queued demand before release.

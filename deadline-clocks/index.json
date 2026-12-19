@@ -1,0 +1,24 @@
+{
+  "title": "Can a 2 ms HTTP response miss a 250 ms deadline?",
+  "description": "Replay a k6 trace, find the hidden wait and catch a missing request before signing off on a load test.",
+  "details": {
+    "intro": {"text": "intro.md"},
+    "steps": [
+      {"title": "Choose the clock", "text": "clock.md", "verify": "check-clock.sh"},
+      {"title": "Find the late requests", "text": "measure.md", "verify": "check-measure.sh"},
+      {"title": "Challenge a clean report", "text": "challenge.md", "verify": "check-challenge.sh"}
+    ],
+    "finish": {"text": "finish.md"},
+    "assets": {
+      "host01": [
+        {"file": "audit.py", "target": "/opt/dwa"},
+        {"file": "audit_k6.py", "target": "/opt/dwa"},
+        {"file": "lab.py", "target": "/opt/dwa"},
+        {"file": "plan.json", "target": "/opt/dwa/sample"},
+        {"file": "actions.csv", "target": "/opt/dwa/sample"},
+        {"file": "raw.ndjson", "target": "/opt/dwa/sample"}
+      ]
+    }
+  },
+  "backend": {"imageid": "ubuntu"}
+}
