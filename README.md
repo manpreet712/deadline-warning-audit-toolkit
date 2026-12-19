@@ -6,6 +6,10 @@ Run an offline comparison of three policies on matching requests. The control le
 
 ## Check a Grafana k6 deadline
 
+**[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/deadline-clocks)**
+
+Can a 2 ms HTTP response miss a 250 ms deadline? Inspect a recorded k6 run in your browser, then decide whether to trust a report with missing requests. No local setup is required.
+
 [Replay a local k6 measurement](examples/k6/README.md) with `python3 -B audit_k6.py`. The sample has twelve successful HTTP responses under 2 ms. Three requests still missed a 250 ms deadline measured from scheduled arrival. A separate test removes the same slot from all three runs and checks that the audit rejects the incomplete data. The replay needs only Python. Generating a new capture requires k6.
 
 ## Try one workload
