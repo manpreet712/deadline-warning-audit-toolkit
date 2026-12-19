@@ -4,6 +4,20 @@ A fast HTTP response can still miss a deadline if the request waited before disp
 
 **[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/deadline-clocks)** · [Run the lab offline](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/killercoda/deadline-clocks) · [Share trial feedback](https://github.com/manpreet712/deadline-warning-audit-toolkit/issues/new?template=trial.yml)
 
+## Try the GitHub Action
+
+The [Deadline Warning Audit action](https://github.com/marketplace/actions/deadline-warning-audit) compares a scheduled deadline with HTTP duration. Try this pinned step in a Linux job with `permissions: {}`. The bundled capture needs no checkout or k6 installation.
+
+```yaml
+- name: Check four scheduled requests
+  uses: manpreet712/deadline-warning-audit-action@1e564d48958cdece478d61f01fc6197758ef63ac # v1.0.0
+  with:
+    sample: 'true'
+    max-misses: '1'
+```
+
+One scheduled miss meets this budget. A budget of zero fails the step. For a private run, replace `sample` with `capture` and point it to a workspace directory containing the plan and complete tagged export.
+
 ## Install the timing tools
 
 In a virtual environment with Python 3.11 or newer, install the release wheel directly from GitHub. The tools use only the Python standard library at runtime. To install from a checkout instead, run `python3 -m pip install .` in the repository root.
