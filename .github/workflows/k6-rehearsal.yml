@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Rehearse k6 scheduled deadlines
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Grafana k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
+        with:
+          k6-version: '2.4.0'
+      - name: Send four requests to the runner's loopback server
+        run: |
+          k6 version | grep -E '^k6 v2\.4\.0([[:space:]]|$)'
+          python3 -I -B examples/k6/local_capture.py --single k6-window
+      - name: Audit the fresh capture
+        id: audit
+        uses: manpreet712/deadline-warning-audit-action@1e564d48958cdece478d61f01fc6197758ef63ac # v1.0.0
+        with:
+          capture: k6-window
+          max-misses: '1'
+      - name: Confirm that only the scheduled clock saw a miss
+        env:
+          DECISION: ${{ steps.audit.outputs.decision }}
+          REQUESTS: ${{ steps.audit.outputs.requests }}
+          LIMIT_MS: ${{ steps.audit.outputs.deadline-ms }}
+          HTTP_MISSES: ${{ steps.audit.outputs.http-misses }}
+          SCHEDULED_MISSES: ${{ steps.audit.outputs.scheduled-misses }}
+          SCHEDULED_ONLY: ${{ steps.audit.outputs.scheduled-only-misses }}
+          BUNDLED: ${{ steps.audit.outputs.synthetic }}
+        run: |
+          test "$DECISION" = PASS
+          test "$BUNDLED" = false
+          test "$REQUESTS" = 4
+          test "$LIMIT_MS" = 250
+          test "$HTTP_MISSES" = 0
+          test "$SCHEDULED_MISSES" = 1
+          test "$SCHEDULED_ONLY" = 1

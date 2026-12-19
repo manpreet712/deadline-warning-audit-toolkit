@@ -18,6 +18,8 @@ The [Deadline Warning Audit action](https://github.com/marketplace/actions/deadl
 
 One scheduled miss meets this budget. A budget of zero fails the step. For a private run, replace `sample` with `capture` and point it to a workspace directory containing the plan and complete tagged export.
 
+**[Capture fresh traffic with Grafana k6](examples/k6/REHEARSAL.md)** on a GitHub runner. Four loopback requests show how a delay before dispatch can cause a scheduled miss even when every HTTP duration is below 250 ms.
+
 ## Install the timing tools
 
 In a virtual environment with Python 3.11 or newer, install the release wheel directly from GitHub. The tools use only the Python standard library at runtime. To install from a checkout instead, run `python3 -m pip install .` in the repository root.
