@@ -1,0 +1,1 @@
+Write two sentences to the release owner. Explain why you held the release at 15:40 and what changed at 15:45. Name the evidence needed to distinguish a missing export from a job that never started. Keep the signed schedule unchanged.

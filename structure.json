@@ -2,6 +2,7 @@
   "items": [
     {"path": "deadline-clocks"},
     {"path": "delegated-reads"},
-    {"path": "canary-evidence"}
+    {"path": "canary-evidence"},
+    {"path": "checkout-decision"}
   ]
 }

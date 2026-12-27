@@ -1,0 +1,53 @@
+{
+  "title": "Nine green checks before checkout",
+  "description": "Reconcile a synthetic k6-style export before release.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Read the dashboard",
+        "text": "dashboard.md",
+        "verify": "check-dashboard.sh"
+      },
+      {
+        "title": "Open the independent ledger",
+        "text": "ledger.md",
+        "verify": "check-ledger.sh"
+      },
+      {
+        "title": "Change one millisecond",
+        "text": "schedule.md",
+        "verify": "check-schedule.sh"
+      },
+      {
+        "title": "Reconcile the last two jobs",
+        "text": "recovery.md",
+        "verify": "check-recovery.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "checkout.py",
+          "target": "/opt/checkout"
+        },
+        {
+          "file": "export.csv",
+          "target": "/opt/checkout"
+        },
+        {
+          "file": "plan.csv",
+          "target": "/opt/checkout"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
